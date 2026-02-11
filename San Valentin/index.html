@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Special Elite', cursive;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: #8b1e2d;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        overflow: hidden;
+    }
+
+    .paper {
+        background: #f5f2ea;
+        max-width: 420px;
+        width: 100%;
+        padding: 45px 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .stamp {
+        width: 45px;
+        height: 45px;
+        border: 2px solid #b24b4b;
+        margin: 0 auto 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #b24b4b;
+        font-size: 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 35px;
+        color: #222;
+    }
+
+    .options {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        height: 60px;
+        margin-bottom: 25px;
+    }
+
+    .option {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 8px 14px;
+        border: 2px solid #222;
+        background: transparent;
+        user-select: none;
+    }
+
+    .no {
+        position: relative;
+    }
+
+    .box {
+        width: 22px;
+        height: 22px;
+        border: 2px solid #222;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+
+    .message {
+        margin-top: 30px;
+        font-size: 17px;
+        color: #8b1e2d;
+        display: none;
+        line-height: 1.6;
+    }
+
+    /* Corazones */
+    .heart {
+        position: fixed;
+        top: -10px;
+        color: #fff;
+        font-size: 18px;
+        animation: fall linear forwards;
+        opacity: 0.9;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 20px;
+        }
+        .option {
+            font-size: 18px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="paper">
+    <div class="stamp">♥</div>
+
+    <h1>¿Quieres ser mi<br>San Valentín?</h1>
+
+    <div class="options" id="options">
+        <div class="option yes" onclick="accept()">
+            <div class="box">✕</div> Sí
+        </div>
+
+        <div class="option no" id="noBtn">
+            <div class="box"></div> No
+        </div>
+    </div>
+
+    <div class="message" id="message">
+        No importa si el mundo está lleno de desilusiones,<br>
+        tú eres mi única verdad.
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const options = document.getElementById('options');
+    const message = document.getElementById('message');
+
+    function moveNo() {
+        const container = options.getBoundingClientRect();
+        const btn = noBtn.getBoundingClientRect();
+
+        const maxX = container.width - btn.width;
+        const maxY = container.height - btn.height;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', moveNo);
+    noBtn.addEventListener('touchstart', moveNo);
+
+    noBtn.addEventListener('click', () => {
+        noBtn.style.display = 'none';
+    });
+
+    function accept() {
+        message.style.display = 'block';
+        startHearts();
+    }
+
+    function startHearts() {
+        for (let i = 0; i < 25; i++) {
+            setTimeout(createHeart, i * 120);
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 10 + 14 + 'px';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+</script>
+
+</body>
+</html>
